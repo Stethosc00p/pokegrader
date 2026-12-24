@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grader">
+<title>Pokemon Grader</title>
+<link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css">
+<script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
+<style>
+  body { font: 16px -apple-system, sans-serif; margin: 0 auto; max-width: 520px;
+         padding: max(12px, env(safe-area-inset-top)) 12px 40px; background: #111; color: #eee; }
+  [hidden] { display: none !important; }
+  button, .file, select { font: inherit; padding: 10px 12px; border-radius: 8px;
+         border: 1px solid #555; background: #222; color: #eee; touch-action: manipulation; }
+  .row { display: flex; gap: 8px; margin: 8px 0; }
+  .row > * { flex: 1; text-align: center; }
+  .active { background: #2a5bd7; }
+  .file input { display: none; }
+  canvas { width: 100%; touch-action: none; display: none; }
+  .slider { display: grid; grid-template-columns: 44px 1fr 44px; gap: 6px; margin: 6px 0; }
+  .slider label { grid-column: 1 / -1; }
+  .box { background: #1d1d1d; border-radius: 8px; padding: 10px; margin: 8px 0; }
+  .big { font-size: 24px; font-weight: 700; }
+  em { color: #ffb020; }
+</style>
+</head>
+<body>
+<p id="loading">Python wordt geladen (de eerste keer duurt het langst)...</p>
+<div id="app" hidden>
+  <div class="row"><button id="tab_voor">Voorkant</button><button id="tab_achter">Achterkant</button></div>
+  <div class="row">
+    <label class="file">📷 Foto maken<input id="camera" type="file" accept="image/*" capture="environment"></label>
+    <label class="file">🖼 Bibliotheek<input id="library" type="file" accept="image/*"></label>
+  </div>
+  <p id="help"></p>
+  <p id="status"></p>
+  <canvas id="canvas"></canvas>
+  <div class="row"><button id="straighten">Kaart rechtzetten</button></div>
+  <div id="adjust">
+    <div id="sliders"></div>
+    <div class="row"><button id="redo">Hoeken opnieuw</button></div>
+  </div>
+  <div id="result">
+    <div id="centering"></div>
+    <h2>Conditie (eigen oordeel)</h2>
+    <div class="row"><label>Hoeken<br><select id="corners"></select></label>
+      <label>Randen<br><select id="edges"></select></label>
+      <label>Oppervlak<br><select id="surface"></select></label></div>
+    <h2>Inschatting</h2>
+    <div class="box" id="grade"></div>
+    <p id="whitening"></p>
+  </div>
+  <div class="row"><button id="reset">Nieuwe kaart</button></div>
+</div>
+<script type="py" src="./main.py" config="./pyscript.toml"></script>
+</body>
+</html>
